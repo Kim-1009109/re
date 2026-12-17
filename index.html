@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>딸기 미션 탐험대</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cute+Font&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&family=Poor+Story&family=Single+Day&family=Stylish&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff0f5 0%, #ffe6f0 45%, #e8f7ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #ff5c8a;
+      --primary-dark: #e03e6d;
+      --accent: #ff9f1c;
+      --mint: #2ec4b6;
+      --purple: #9b5de5;
+      --text: #3d2c35;
+      --muted: #846f7a;
+      --border: #ffd6e5;
+      --shadow: 0 8px 24px rgba(255, 92, 138, 0.14);
+      --font-family: 'Jua', sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-family);
+      color: var(--text);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      overflow-x: hidden;
+    }
+
+    body.custom-bg {
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px 100px;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      position: relative;
+    }
+    .app-title-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff7aa2, #ff9f1c, #70d6ff, #c77dff);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 1.45rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 14px rgba(255,92,138,0.28);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pill {
+      background: #fff;
+      border: 2px solid #ffe0eb;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .exp-wrap {
+      background: #ffeef4;
+      border-radius: 999px;
+      height: 22px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #ffd6e5;
+    }
+    .exp-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #ff5c8a, #ff9f1c, #ffd166, #06d6a0, #4cc9f0, #9b5de5);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .exp-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #3d2c35;
+      text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+    }
+
+    /* Past date warning banner */
+    .past-date-banner {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      color: #664d03;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(255,92,138,0.28); }
+    .btn-mint { background: var(--mint); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--text); border: 2px solid var(--border); }
+    .btn-danger { background: #ff4d6d; color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.9rem; border-radius: 10px; }
+
+    /* Quick Bonus Buttons Grid */
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bonus-card-btn {
+      background: linear-gradient(135deg, #fff9e6, #ffe8a3);
+      color: #4a2e00;
+      border: 2px solid #ffd166;
+      border-radius: 18px;
+      padding: 12px 10px;
+      box-shadow: 0 4px 12px rgba(255, 159, 28, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      position: relative;
+    }
+    .bonus-card-btn.math {
+      background: linear-gradient(135deg, #e8f7ff, #b8e8ff);
+      border-color: #70d6ff;
+      color: #003e5c;
+      box-shadow: 0 4px 12px rgba(76, 201, 240, 0.18);
+    }
+    .bonus-card-btn.korean {
+      background: linear-gradient(135deg, #f3e8ff, #dec2ff);
+      border-color: #c77dff;
+      color: #3c096c;
+      box-shadow: 0 4px 12px rgba(155, 93, 229, 0.16);
+    }
+    .bonus-card-btn.english {
+      background: linear-gradient(135deg, #e6fff7, #b2f7e2);
+      border-color: #56cfe1;
+      color: #004d40;
+      box-shadow: 0 4px 12px rgba(46, 196, 182, 0.16);
+    }
+    .bonus-card-btn.extra {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #ffeef4, #ffc8dd);
+      border-color: #ff8fab;
+      color: #590d22;
+      box-shadow: 0 4px 12px rgba(255, 92, 138, 0.18);
+    }
+    .bonus-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 1.05rem;
+      word-break: keep-all;
+    }
+    .bonus-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+    .bonus-pill {
+      background: rgba(255,255,255,0.85);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+    }
+    .bonus-count-badge {
+      background: #ff5c8a;
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+    }
+
+    /* Category Tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-tab {
+      flex: 1;
+      min-width: 90px;
+      background: #fff;
+      color: var(--muted);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-size: 0.98rem;
+      text-align: center;
+    }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Mission Items */
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #ffe4ef;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+    .mission-item.done {
+      background: #f0fff8;
+      border-color: #9bf6d5;
+      opacity: 0.85;
+    }
+    .mission-check {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .mission-item.done .mission-check {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #fff;
+    }
+    .mission-info { flex: 1; min-width: 0; }
+    .mission-title { font-size: 1.12rem; word-break: keep-all; }
+    .mission-item.done .mission-title { text-decoration: line-through; color: var(--muted); }
+    .mission-meta { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+
+    /* Shop Grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .shop-card {
+      background: #fff;
+      border: 2px solid #ffe4ef;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shop-emoji { font-size: 2.2rem; }
+    .shop-name { font-size: 1.05rem; word-break: keep-all; }
+    .shop-price { color: var(--accent); font-size: 1rem; }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-dow { font-size: 0.85rem; color: var(--muted); padding-bottom: 4px; }
+    .cal-day {
+      background: #fff;
+      border: 2px solid #ffeef4;
+      border-radius: 12px;
+      padding: 8px 2px;
+      min-height: 46px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.selected { border-color: var(--primary); background: #fff0f5; }
+    .cal-day.has-data { background: #fff7fa; }
+    .cal-stamp { font-size: 0.85rem; line-height: 1; margin-top: 2px; }
+
+    /* Charts */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 150px;
+      padding: 16px 6px 8px;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      overflow-x: auto;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 28px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 34px;
+      background: linear-gradient(180deg, #ff7aa2, #ff9f1c);
+      border-radius: 8px 8px 0 0;
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+    .bar-val { font-size: 0.78rem; color: var(--primary-dark); margin-bottom: 2px; }
+    .bar-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+
+    /* Animal Grid */
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+    }
+    .animal-card {
+      background: #fff;
+      border: 2px solid #ffe4ef;
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .animal-card.locked {
+      background: #f6f2f4;
+      border-style: dashed;
+      opacity: 0.65;
+    }
+    .animal-emoji { font-size: 2rem; }
+    .animal-name { font-size: 0.9rem; margin-top: 4px; }
+    .animal-count { font-size: 0.78rem; color: var(--primary); }
+
+    /* Forms & Parent Mode */
+    input[type="text"], input[type="number"], input[type="password"], input[type="date"], select, textarea {
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 9px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 100px; }
+    .form-label { display: block; font-size: 0.9rem; color: var(--muted); margin: 8px 0 4px; }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .settings-grid .full { grid-column: 1 / -1; }
+    @media (max-width: 600px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    .settings-card {
+      background: #fff;
+      border: 2px solid #ffe4ef;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .settings-card h4 { margin: 0 0 4px; font-size: 1.05rem; }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    .font-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 1.02rem;
+    }
+    .font-btn.active {
+      border-color: var(--primary);
+      background: #fff0f5;
+      color: var(--primary-dark);
+    }
+
+    .manage-item {
+      background: #fff;
+      border: 2px solid #ffe4ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .manage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .manage-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 2px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .nav-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.85rem;
+    }
+    .nav-btn .ico { font-size: 1.35rem; }
+    .nav-btn.active {
+      background: #fff0f5;
+      color: var(--primary-dark);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 44, 53, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      border: 3px solid var(--border);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.2);
+    }
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #3d2c35;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      z-index: 1500;
+      pointer-events: none;
+      animation: fall 1.4s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; }
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .section-title { font-size: 1.18rem; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="card header">
+      <div class="app-title-badge" id="app-title">🍓 딸기 미션 탐험대</div>
+      <div class="stats-row">
+        <div class="pill">👑 <span id="hdr-level">Lv.1</span> <span id="hdr-rank" class="muted">새싹 탐험가</span></div>
+        <div class="pill">🍓 <strong id="hdr-coins">0</strong> 코인</div>
+      </div>
+      <div class="exp-wrap">
+        <div class="exp-bar" id="exp-bar" style="width:0%"></div>
+        <div class="exp-text" id="exp-text">0 / 100 EXP</div>
+      </div>
+    </div>
+
+    <div id="date-banner"></div>
+    <main id="view-container"></main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="missions" onclick="switchTab('missions')">
+      <span class="ico">📋</span><span>미션</span>
+    </button>
+    <button class="nav-btn" data-tab="shop" onclick="switchTab('shop')">
+      <span class="ico">🛍️</span><span>보상상점</span>
+    </button>
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
+      <span class="ico">📊</span><span>통계</span>
+    </button>
+    <button class="nav-btn" data-tab="parent" onclick="switchTab('parent')">
+      <span class="ico">🔒</span><span>부모님</span>
+    </button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" id="modal-content"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'strawberry_mission_app_v3';
+
+    const FONTS = [
+      { name: '기본 깔끔체', value: "system-ui, -apple-system, 'Malgun Gothic', sans-serif" },
+      { name: 'Jua (둥글둥글체)', value: "'Jua', sans-serif" },
+      { name: 'Do Hyeon (도현체)', value: "'Do Hyeon', sans-serif" },
+      { name: 'Gowun Dodum (고운돋움)', value: "'Gowun Dodum', sans-serif" },
+      { name: 'Gaegu (개구쟁이체)', value: "'Gaegu', cursive" },
+      { name: 'Gamja Flower (감자꽃체)', value: "'Gamja Flower', cursive" },
+      { name: 'Poor Story (서툰이야기체)', value: "'Poor Story', cursive" },
+      { name: 'Single Day (싱글데이체)', value: "'Single Day', cursive" },
+      { name: 'Cute Font (귀여운체)', value: "'Cute Font', cursive" },
+      { name: 'Dongle (동글체)', value: "'Dongle', sans-serif" },
+      { name: 'Hi Melody (하이멜로디체)', value: "'Hi Melody', cursive" },
+      { name: 'Nanum Pen Script (나눔펜체)', value: "'Nanum Pen Script', cursive" },
+      { name: 'Stylish (스타일리시체)', value: "'Stylish', sans-serif" },
+      { name: 'Gowun Batang (고운바탕)', value: "'Gowun Batang', serif" }
+    ];
+
+    const ANIMALS = [
+      { id: 'rabbit', emoji: '🐰', name: '하얀 토끼' },
+      { id: 'squirrel', emoji: '🐿️', name: '도토리 다람쥐' },
+      { id: 'cat', emoji: '🐱', name: '아기 고양이' },
+      { id: 'unicorn', emoji: '🦄', name: '무지개 유니콘' },
+      { id: 'dog', emoji: '🐶', name: '몽실 강아지' },
+      { id: 'hamster', emoji: '🐹', name: '볼빵빵 햄스터' },
+      { id: 'chick', emoji: '🐣', name: '삐약 병아리' },
+      { id: 'panda', emoji: '🐼', name: '아기 판다' },
+      { id: 'bear', emoji: '🐻', name: '포근 곰돌이' },
+      { id: 'duck', emoji: '🦆', name: '둥둥 오리' },
+      { id: 'fox', emoji: '🦊', name: '아기 여우' },
+      { id: 'hedgehog', emoji: '🦔', name: '아기 고슴도치' }
+    ];
+
+    function getDefaultState() {
+      return {
+        appTitle: '🍓 딸기 미션 탐험대',
+        password: '1234',
+        coins: 0,
+        exp: 0,
+        level: 1,
+        fontFamily: "'Jua', sans-serif",
+        bgImage: '',
+        praiseConfig: { emoji: '🌟', name: '칭찬 보너스 코인!', coins: 5, exp: 10 },
+        mathConfig: { emoji: '🔢', name: '수학 퀴즈', coins: 3, exp: 8 },
+        koreanBookConfig: { emoji: '📖', name: '한글책 읽기', coins: 5, exp: 12 },
+        englishBookConfig: { emoji: '🔤', name: '영어책 읽기', coins: 5, exp: 12 },
+        extraConfig: { emoji: '🏆', name: '책 완독 / 시험 우수 보너스', coins: 15, exp: 30 },
+        levelConfigs: [
+          { level: 1, reqExp: 50, title: '새싹 탐험가' },
+          { level: 2, reqExp: 80, title: '딸기 요정 친구' },
+          { level: 3, reqExp: 100, title: '무지개 모험가' },
+          { level: 4, reqExp: 120, title: '반짝 별 탐험대' },
+          { level: 5, reqExp: 150, title: '최고의 챔피언' }
+        ],
+        missions: [
+          { id: 'm1', cat: 'morning', emoji: '🪥', title: '스스로 이 닦고 세수하기', coins: 3, exp: 10, done: false },
+          { id: 'm2', cat: 'morning', emoji: '🛏️', title: '이불 정리하기', coins: 2, exp: 8, done: false },
+          { id: 'm3', cat: 'daily', emoji: '📚', title: '그림책 1권 읽기', coins: 5, exp: 15, done: false },
+          { id: 'm4', cat: 'daily', emoji: '🧸', title: '장난감 스스로 정리하기', coins: 4, exp: 12, done: false },
+          { id: 'm5', cat: 'weekly', emoji: '🧹', title: '내 방 대청소 돕기', coins: 15, exp: 35, done: false },
+          { id: 'm6', cat: 'weekly', emoji: '✏️', title: '한글/숫자 공부 마무리', coins: 20, exp: 40, done: false }
+        ],
+        shop: [
+          { id: 's1', emoji: '🍦', name: '아이스크림 간식', price: 20 },
+          { id: 's2', emoji: '📺', name: '만화 30분 더 보기', price: 15 },
+          { id: 's3', emoji: '🎨', name: '스티커/만들기 선물', price: 40 },
+          { id: 's4', emoji: '🎡', name: '주말 나들이 소원권', price: 100 }
+        ],
+        coupons: [],
+        animals: {},
+        history: {},
+        bonusCounts: {}
+      };
+    }
+
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    let state = loadState();
+    let currentTab = 'missions';
+    let missionCat = 'morning';
+    let parentUnlocked = false;
+    let parentSubTab = 'missions';
+    let parentMissionFilter = 'all';
+    let editingMissionId = null;
+    let editingShopId = null;
+    let activeDateStr = todayStr();
+    let calDate = new Date();
+    let selectedDateStr = todayStr();
+    let chartMode = 'weekly';
+    let missionStatsPeriod = 'all';
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return Object.assign({}, def, parsed, {
+          praiseConfig: Object.assign({}, def.praiseConfig, parsed.praiseConfig || {}),
+          mathConfig: Object.assign({}, def.mathConfig, parsed.mathConfig || {}),
+          koreanBookConfig: Object.assign({}, def.koreanBookConfig, parsed.koreanBookConfig || {}),
+          englishBookConfig: Object.assign({}, def.englishBookConfig, parsed.englishBookConfig || {}),
+          extraConfig: Object.assign({}, def.extraConfig, parsed.extraConfig || {}),
+          bonusCounts: parsed.bonusCounts || {},
+          history: parsed.history || {},
+          animals: parsed.animals || {}
+        });
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.style.setProperty('--font-family', state.fontFamily || "'Jua', sans-serif");
+      const title = state.appTitle || '🍓 딸기 미션 탐험대';
+      document.getElementById('app-title').textContent = title;
+      document.title = title;
+      if (state.bgImage) {
+        document.body.style.backgroundImage = 'url(' + state.bgImage + ')';
+        document.body.classList.add('custom-bg');
+      } else {
+        document.body.style.backgroundImage = '';
+        document.body.classList.remove('custom-bg');
+      }
+    }
+
+    function updateDateBanner() {
+      const el = document.getElementById('date-banner');
+      if (activeDateStr !== todayStr()) {
+        el.innerHTML = `
+          <div class="past-date-banner">
+            <span>📅 현재 선택된 날짜: <strong>${activeDateStr}</strong> (과거 날짜 기록 모드)</span>
+            <button class="btn-primary btn-sm" onclick="setActiveDate(todayStr())">오늘 날짜로 돌아가기</button>
+          </div>
+        `;
+      } else {
+        el.innerHTML = '';
+      }
+    }
+
+    function setActiveDate(dateStr) {
+      if (!dateStr) return;
+      activeDateStr = dateStr;
+      selectedDateStr = dateStr;
+      render();
+      showToast(dateStr === todayStr() ? '오늘 날짜로 돌아왔어요!' : `${dateStr} 날짜로 이동했어요.`);
+    }
+
+    function getLevelConfig(lv) {
+      const found = state.levelConfigs.find(c => Number(c.level) === Number(lv));
+      if (found) return found;
+      return { level: lv, reqExp: 100 + (lv - 1) * 30, title: '슈퍼 탐험가' };
+    }
+
+    function updateHeader() {
+      const cfg = getLevelConfig(state.level);
+      document.getElementById('hdr-level').textContent = 'Lv.' + state.level;
+      document.getElementById('hdr-rank').textContent = cfg.title;
+      document.getElementById('hdr-coins').textContent = state.coins;
+      const pct = Math.min(100, Math.round((state.exp / Math.max(1, cfg.reqExp)) * 100));
+      document.getElementById('exp-bar').style.width = pct + '%';
+      document.getElementById('exp-text').textContent = state.exp + ' / ' + cfg.reqExp + ' EXP';
+    }
+
+    function playSound(freq = 520, dur = 0.12) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function launchConfetti(count = 20) {
+      const colors = ['#ff5c8a', '#ff9f1c', '#ffd166', '#06d6a0', '#4cc9f0', '#9b5de5'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (0.9 + Math.random() * 0.9) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function showModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('show');
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('show');
+    }
+
+    function logHistory(label, coins, missionId = null, dateStr = activeDateStr) {
+      if (!state.history[dateStr]) state.history[dateStr] = { coins: 0, items: [] };
+      state.history[dateStr].coins += coins;
+      const entry = { label, coins };
+      if (missionId) entry.missionId = missionId;
+      state.history[dateStr].items.push(entry);
+    }
+
+    function removeMissionFromHistory(missionId, label, coins, dateStr = activeDateStr) {
+      const rec = state.history[dateStr];
+      if (!rec || !Array.isArray(rec.items)) return;
+      let idx = -1;
+      for (let i = rec.items.length - 1; i >= 0; i--) {
+        if (rec.items[i].missionId === missionId) { idx = i; break; }
+      }
+      if (idx === -1) {
+        for (let i = rec.items.length - 1; i >= 0; i--) {
+          if (rec.items[i].label === label) { idx = i; break; }
+        }
+      }
+      if (idx !== -1) {
+        const removed = rec.items.splice(idx, 1)[0];
+        rec.coins = Math.max(0, (rec.coins || 0) - Number(removed.coins || coins));
+        if (rec.items.length === 0 && rec.coins === 0) {
+          delete state.history[dateStr];
+        }
+      }
+    }
+
+    function isMissionDoneOnDate(m, dateStr) {
+      if (dateStr === todayStr()) {
+        if (m.done) return true;
+      }
+      const rec = state.history[dateStr];
+      if (!rec || !Array.isArray(rec.items)) return false;
+      const label = m.emoji + ' ' + m.title;
+      return rec.items.some(it => it.missionId === m.id || it.label === label);
+    }
+
+    function getBonusCount(key, dateStr = activeDateStr) {
+      return (state.bonusCounts[dateStr] && state.bonusCounts[dateStr][key]) || 0;
+    }
+
+    function addBonusCount(key, dateStr = activeDateStr) {
+      if (!state.bonusCounts[dateStr]) state.bonusCounts[dateStr] = {};
+      state.bonusCounts[dateStr][key] = (state.bonusCounts[dateStr][key] || 0) + 1;
+    }
+
+    function addExp(amount) {
+      state.exp += amount;
+      let leveledUp = false;
+      let newAnimal = null;
+      while (true) {
+        const cfg = getLevelConfig(state.level);
+        if (state.exp >= cfg.reqExp) {
+          state.exp -= cfg.reqExp;
+          state.level += 1;
+          leveledUp = true;
+          const pick = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+          state.animals[pick.id] = (state.animals[pick.id] || 0) + 1;
+          newAnimal = pick;
+        } else break;
+      }
+      if (leveledUp && newAnimal) {
+        launchConfetti(35);
+        playSound(780, 0.28);
+        showModal(
+          `<div style="font-size:3.5rem">${newAnimal.emoji}</div>` +
+          `<h2 style="margin:8px 0">축하해요! Lv.${state.level} 달성!</h2>` +
+          `<p style="margin:6px 0 14px">새로운 친구 <strong>${esc(newAnimal.name)}</strong>이(가) 찾아왔어요! 🎉</p>` +
+          `<button class="btn-primary" onclick="closeModal()">야호! 신난다</button>`
+        );
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      applyTheme();
+      updateHeader();
+      updateDateBanner();
+      const el = document.getElementById('view-container');
+      if (currentTab === 'missions') el.innerHTML = renderMissions();
+      else if (currentTab === 'shop') el.innerHTML = renderShop();
+      else if (currentTab === 'stats') el.innerHTML = renderStats();
+      else if (currentTab === 'parent') el.innerHTML = renderParent();
+    }
+
+    // 1. Missions
+    function renderMissions() {
+      const p = state.praiseConfig;
+      const mq = state.mathConfig;
+      const kb = state.koreanBookConfig;
+      const eb = state.englishBookConfig;
+      const ex = state.extraConfig;
+
+      const mathCnt = getBonusCount('math', activeDateStr);
+      const korCnt = getBonusCount('korean', activeDateStr);
+      const engCnt = getBonusCount('english', activeDateStr);
+      const extraCnt = getBonusCount('extra', activeDateStr);
+
+      const list = state.missions.filter(m => m.cat === missionCat);
+      const cats = [
+        { id: 'morning', label: '☀️ 아침미션' },
+        { id: 'daily', label: '🌈 일일미션' },
+        { id: 'weekly', label: '⭐ 주간미션' }
+      ];
+      return `
+        <div class="bonus-grid">
+          <button class="bonus-card-btn" onclick="triggerQuickBonus('praise')">
+            <div class="bonus-top-row"><span>${esc(p.emoji)}</span><span>${esc(p.name)}</span></div>
+            <div class="bonus-meta-row">
+              <span class="bonus-pill">+${p.coins}코인 / +${p.exp}EXP</span>
+              <span class="bonus-count-badge">오늘 ${getBonusCount('praise', activeDateStr)}회</span>
+            </div>
+          </button>
+
+          <button class="bonus-card-btn math" onclick="triggerQuickBonus('math')">
+            <div class="bonus-top-row"><span>${esc(mq.emoji)}</span><span>${esc(mq.name)}</span></div>
+            <div class="bonus-meta-row">
+              <span class="bonus-pill">+${mq.coins}코인 / +${mq.exp}EXP</span>
+              <span class="bonus-count-badge">오늘 ${mathCnt}회</span>
+            </div>
+          </button>
+
+          <button class="bonus-card-btn korean" onclick="triggerQuickBonus('korean')">
+            <div class="bonus-top-row"><span>${esc(kb.emoji)}</span><span>${esc(kb.name)}</span></div>
+            <div class="bonus-meta-row">
+              <span class="bonus-pill">+${kb.coins}코인 / +${kb.exp}EXP</span>
+              <span class="bonus-count-badge">오늘 ${korCnt}회</span>
+            </div>
+          </button>
+
+          <button class="bonus-card-btn english" onclick="triggerQuickBonus('english')">
+            <div class="bonus-top-row"><span>${esc(eb.emoji)}</span><span>${esc(eb.name)}</span></div>
+            <div class="bonus-meta-row">
+              <span class="bonus-pill">+${eb.coins}코인 / +${eb.exp}EXP</span>
+              <span class="bonus-count-badge">오늘 ${engCnt}회</span>
+            </div>
+          </button>
+
+          <button class="bonus-card-btn extra" onclick="triggerQuickBonus('extra')">
+            <div class="bonus-top-row"><span>${esc(ex.emoji)}</span><span>${esc(ex.name)}</span></div>
+            <div class="bonus-meta-row">
+              <span class="bonus-pill">+${ex.coins}코인 / +${ex.exp}EXP</span>
+              <span class="bonus-count-badge">오늘 ${extraCnt}회</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="sub-tabs">
+            ${cats.map(c => `<button class="sub-tab ${missionCat === c.id ? 'active' : ''}" onclick="missionCat='${c.id}';render()">${c.label}</button>`).join('')}
+          </div>
+          ${list.length === 0 ? `<p class="muted" style="text-align:center;padding:20px 0">등록된 미션이 없어요. 부모님 탭에서 추가해 주세요!</p>` : list.map(m => {
+            const done = isMissionDoneOnDate(m, activeDateStr);
+            return `
+              <div class="mission-item ${done ? 'done' : ''}">
+                <div class="mission-check" onclick="toggleMission('${esc(m.id)}')">${done ? '✓' : ''}</div>
+                <div class="mission-info" onclick="toggleMission('${esc(m.id)}')" style="cursor:pointer">
+                  <div class="mission-title">${esc(m.emoji)} ${esc(m.title)}</div>
+                  <div class="mission-meta">🍓 +${m.coins} 코인 · ✨ +${m.exp} EXP</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function triggerQuickBonus(key) {
+      const map = {
+        praise: state.praiseConfig,
+        math: state.mathConfig,
+        korean: state.koreanBookConfig,
+        english: state.englishBookConfig,
+        extra: state.extraConfig
+      };
+      const cfg = map[key];
+      if (!cfg) return;
+      state.coins += Number(cfg.coins);
+      addBonusCount(key, activeDateStr);
+      logHistory(cfg.emoji + ' ' + cfg.name, Number(cfg.coins), null, activeDateStr);
+      playSound(660, 0.16);
+      launchConfetti(16);
+      addExp(Number(cfg.exp));
+      saveState();
+      const cnt = getBonusCount(key, activeDateStr);
+      showToast(`${cfg.emoji} ${cfg.name} +${cfg.coins}코인! (${cnt}회)`);
+      render();
+    }
+
+    function toggleMission(id) {
+      const m = state.missions.find(x => x.id === id);
+      if (!m) return;
+      const done = isMissionDoneOnDate(m, activeDateStr);
+      const label = m.emoji + ' ' + m.title;
+      if (!done) {
+        if (activeDateStr === todayStr()) m.done = true;
+        state.coins += Number(m.coins);
+        logHistory(label, Number(m.coins), m.id, activeDateStr);
+        playSound(587, 0.14);
+        launchConfetti(18);
+        addExp(Number(m.exp));
+        showToast(`미션 완료! +${m.coins}코인 🎉`);
+      } else {
+        if (activeDateStr === todayStr()) m.done = false;
+        state.coins = Math.max(0, state.coins - Number(m.coins));
+        removeMissionFromHistory(m.id, label, Number(m.coins), activeDateStr);
+        showToast('미션과 오늘 통계 기록을 취소했어요.');
+      }
+      saveState();
+      render();
+    }
+
+    // 2. Shop
+    function renderShop() {
+      return `
+        <div class="card">
+          <h3 class="section-title">🛍️ 보상 상점</h3>
+          <div class="shop-grid">
+            ${state.shop.map(s => `
+              <div class="shop-card">
+                <div class="shop-emoji">${esc(s.emoji)}</div>
+                <div class="shop-name">${esc(s.name)}</div>
+                <div class="shop-price">🍓 ${s.price} 코인</div>
+                <button class="btn-primary btn-sm" onclick="buyReward('${esc(s.id)}')">교환하기</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">🎟️ 내 쿠폰함 (${state.coupons.length})</h3>
+          ${state.coupons.length === 0 ? `<p class="muted" style="text-align:center;padding:10px 0">아직 교환한 쿠폰이 없어요.</p>` : state.coupons.map((c, idx) => `
+            <div class="manage-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;opacity:${c.used ? 0.55 : 1}">
+              <div>
+                <div>${esc(c.emoji)} <strong>${esc(c.name)}</strong></div>
+                <div class="muted">${esc(c.date)} ${c.used ? '· 사용 완료' : ''}</div>
+              </div>
+              ${c.used ? `<span class="pill" style="font-size:0.8rem">완료</span>` : `<button class="btn-mint btn-sm" onclick="useCoupon(${idx})">사용 완료</button>`}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function buyReward(id) {
+      const s = state.shop.find(x => x.id === id);
+      if (!s) return;
+      if (state.coins < s.price) {
+        showToast(`코인이 ${s.price - state.coins}개 더 필요해요!`);
+        return;
+      }
+      state.coins -= Number(s.price);
+      state.coupons.unshift({ emoji: s.emoji, name: s.name, date: activeDateStr, used: false });
+      playSound(700, 0.2);
+      launchConfetti(14);
+      saveState();
+      showToast(`${s.emoji} ${s.name} 쿠폰을 받았어요!`);
+      render();
+    }
+
+    function useCoupon(idx) {
+      if (!state.coupons[idx]) return;
+      state.coupons[idx].used = true;
+      saveState();
+      showToast('쿠폰을 사용 완료했어요!');
+      render();
+    }
+
+    // 3. Stats
+    function renderStats() {
+      const y = calDate.getFullYear();
+      const m = calDate.getMonth();
+      const firstDow = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      let calCells = '';
+      for (let i = 0; i < firstDow; i++) calCells += `<div class="cal-day empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const rec = state.history[ds];
+        const hasData = rec && rec.items && rec.items.length > 0 && rec.coins > 0;
+        calCells += `<div class="cal-day ${ds === selectedDateStr ? 'selected' : ''} ${hasData ? 'has-data' : ''}" onclick="selectedDateStr='${ds}';render()">
+          <span>${d}</span>
+          <span class="cal-stamp">${hasData ? '🍓' : ''}</span>
+        </div>`;
+      }
+      const selRec = state.history[selectedDateStr];
+
+      let bars = [];
+      if (chartMode === 'weekly') {
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date();
+          dt.setDate(dt.getDate() - i);
+          const ds = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+          bars.push({ label: (dt.getMonth() + 1) + '/' + dt.getDate(), val: (state.history[ds] && state.history[ds].coins) || 0 });
+        }
+      } else {
+        for (let i = 5; i >= 0; i--) {
+          const dt = new Date(new Date().getFullYear(), new Date().getMonth() - i, 1);
+          const prefix = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-';
+          let sum = 0;
+          Object.keys(state.history).forEach(k => { if (k.startsWith(prefix)) sum += state.history[k].coins || 0; });
+          bars.push({ label: (dt.getMonth() + 1) + '월', val: sum });
+        }
+      }
+      const maxVal = Math.max(10, ...bars.map(b => b.val));
+      const collectedTotal = Object.values(state.animals).reduce((a, b) => a + b, 0);
+
+      return `
+        <div class="card">
+          <div class="cal-header">
+            <button class="btn-ghost btn-sm" onclick="calDate.setMonth(calDate.getMonth()-1);render()">◀</button>
+            <strong>${y}년 ${m + 1}월 미션 달력</strong>
+            <button class="btn-ghost btn-sm" onclick="calDate.setMonth(calDate.getMonth()+1);render()">▶</button>
+          </div>
+          <div class="cal-grid">
+            ${['일','월','화','수','목','금','토'].map(w => `<div class="cal-dow">${w}</div>`).join('')}
+            ${calCells}
+          </div>
+          <div style="margin-top:12px;background:#fff7fa;border-radius:14px;padding:12px;border:2px solid #ffe4ef">
+            <strong>📅 ${selectedDateStr} 기록</strong>
+            ${selRec && selRec.items && selRec.items.length > 0 ? `
+              <div class="muted" style="margin:4px 0 8px">총 획득 코인: 🍓 ${selRec.coins}개</div>
+              ${selRec.items.map(it => `<div style="font-size:0.92rem;padding:2px 0">• ${esc(it.label)} (+${it.coins})</div>`).join('')}
+            ` : `<div class="muted" style="margin-top:4px">아직 완료한 미션 기록이 없어요.</div>`}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <h3 class="section-title" style="margin:0">📈 코인 획득 그래프</h3>
+            <div style="display:flex;gap:6px">
+              <button class="btn-sm ${chartMode === 'weekly' ? 'btn-primary' : 'btn-ghost'}" onclick="chartMode='weekly';render()">주별</button>
+              <button class="btn-sm ${chartMode === 'monthly' ? 'btn-primary' : 'btn-ghost'}" onclick="chartMode='monthly';render()">달별</button>
+            </div>
+          </div>
+          <div class="bar-chart">
+            ${bars.map(b => `
+              <div class="bar-col">
+                <div class="bar-val">${b.val}</div>
+                <div class="bar-fill" style="height:${Math.round((b.val / maxVal) * 100)}%"></div>
+                <div class="bar-lbl">${b.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+            <h3 class="section-title" style="margin:0">📋 미션별 달성 통계</h3>
+            <div style="display:flex;gap:5px">
+              <button class="btn-sm ${missionStatsPeriod === 'all' ? 'btn-primary' : 'btn-ghost'}" onclick="missionStatsPeriod='all';render()">전체 기간</button>
+              <button class="btn-sm ${missionStatsPeriod === 'month' ? 'btn-primary' : 'btn-ghost'}" onclick="missionStatsPeriod='month';render()">이번 달</button>
+              <button class="btn-sm ${missionStatsPeriod === 'week' ? 'btn-primary' : 'btn-ghost'}" onclick="missionStatsPeriod='week';render()">최근 7일</button>
+            </div>
+          </div>
+          ${(() => {
+            const agg = {};
+            const now = new Date();
+            const monthPrefix = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-';
+            const weekSet = new Set();
+            for (let i = 0; i < 7; i++) {
+              const dt = new Date();
+              dt.setDate(dt.getDate() - i);
+              weekSet.add(dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'));
+            }
+            Object.keys(state.history).forEach(ds => {
+              if (missionStatsPeriod === 'month' && !ds.startsWith(monthPrefix)) return;
+              if (missionStatsPeriod === 'week' && !weekSet.has(ds)) return;
+              const rec = state.history[ds];
+              if (!rec || !Array.isArray(rec.items)) return;
+              rec.items.forEach(it => {
+                const key = it.label || '기타';
+                if (!agg[key]) agg[key] = { label: key, count: 0, coins: 0 };
+                agg[key].count += 1;
+                agg[key].coins += Number(it.coins || 0);
+              });
+            });
+            const rows = Object.values(agg).sort((a, b) => b.count - a.count || b.coins - a.coins);
+            if (rows.length === 0) return '<p class="muted" style="text-align:center;margin:10px 0">선택한 기간에 완료한 기록이 없어요.</p>';
+            const maxCnt = Math.max(1, ...rows.map(r => r.count));
+            return rows.map(r => `
+              <div style="margin-bottom:8px">
+                <div style="display:flex;justify-content:space-between;font-size:0.92rem;margin-bottom:3px">
+                  <span>${esc(r.label)}</span>
+                  <span class="muted"><strong>${r.count}회</strong> · 🍓 ${r.coins}코인</span>
+                </div>
+                <div style="background:#ffeef4;border-radius:999px;height:10px;overflow:hidden">
+                  <div style="height:100%;width:${Math.round((r.count / maxCnt) * 100)}%;background:linear-gradient(90deg,#ff7aa2,#ff9f1c);border-radius:999px"></div>
+                </div>
+              </div>
+            `).join('');
+          })()}
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🐾 모은 동물 친구들 (총 ${collectedTotal}마리)</h3>
+          <p class="muted" style="margin-top:0">레벨업을 할 때마다 귀여운 동물 친구가 랜덤으로 찾아와요!</p>
+          <div class="animal-grid">
+            ${ANIMALS.map(a => {
+              const cnt = state.animals[a.id] || 0;
+              return `<div class="animal-card ${cnt === 0 ? 'locked' : ''}">
+                <div class="animal-emoji">${cnt > 0 ? a.emoji : '❓'}</div>
+                <div class="animal-name">${cnt > 0 ? esc(a.name) : '???'}</div>
+                <div class="animal-count">${cnt > 0 ? cnt + '마리' : '미획득'}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. Parent Mode
+    function renderParent() {
+      if (!parentUnlocked) {
+        return `
+          <div class="card" style="text-align:center;padding:28px 18px">
+            <div style="font-size:2.5rem;margin-bottom:8px">🔒</div>
+            <h3 style="margin:0 0 8px">부모님 전용 공간</h3>
+            <p class="muted">비밀번호를 입력해 주세요. (기본: 1234)</p>
+            <div style="max-width:220px;margin:14px auto 0">
+              <input type="password" id="parent-pw-input" placeholder="비밀번호" onkeydown="if(event.key==='Enter')unlockParent()" />
+              <button class="btn-primary" style="width:100%;margin-top:10px" onclick="unlockParent()">열기</button>
+            </div>
+          </div>
+        `;
+      }
+      const tabs = [
+        { id: 'missions', label: '📋 미션 관리' },
+        { id: 'shop', label: '🛍️ 상점 관리' },
+        { id: 'coins', label: '💰 코인/버튼/레벨' },
+        { id: 'settings', label: '⚙️ 설정/배경' }
+      ];
+      let body = '';
+      if (parentSubTab === 'missions') body = renderParentMissions();
+      else if (parentSubTab === 'shop') body = renderParentShop();
+      else if (parentSubTab === 'coins') body = renderParentCoins();
+      else if (parentSubTab === 'settings') body = renderParentSettings();
+
+      return `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 class="section-title" style="margin:0">👑 부모님 관리</h3>
+            <button class="btn-ghost btn-sm" onclick="parentUnlocked=false;render()">잠그기</button>
+          </div>
+          <div class="sub-tabs">
+            ${tabs.map(t => `<button class="sub-tab ${parentSubTab === t.id ? 'active' : ''}" onclick="parentSubTab='${t.id}';render()">${t.label}</button>`).join('')}
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    function unlockParent() {
+      const val = document.getElementById('parent-pw-input').value;
+      if (val === state.password) {
+        parentUnlocked = true;
+        render();
+      } else {
+        showToast('비밀번호가 맞지 않아요.');
+      }
+    }
+
+    function renderParentMissions() {
+      const catLabel = { morning: '아침', daily: '일일', weekly: '주간' };
+      const filtered = parentMissionFilter === 'all' ? state.missions : state.missions.filter(m => m.cat === parentMissionFilter);
+      return `
+        <div class="settings-card" style="margin-bottom:12px">
+          <h4>➕ 새 미션 추가</h4>
+          <div class="row">
+            <select id="nm-cat" style="max-width:110px">
+              <option value="morning">아침미션</option>
+              <option value="daily" selected>일일미션</option>
+              <option value="weekly">주간미션</option>
+            </select>
+            <input type="text" id="nm-emoji" value="⭐" style="max-width:65px;text-align:center" />
+            <input type="text" id="nm-title" placeholder="미션 내용" />
+          </div>
+          <div class="row">
+            <input type="number" id="nm-coins" value="5" placeholder="코인" />
+            <input type="number" id="nm-exp" value="10" placeholder="EXP" />
+            <button class="btn-primary" onclick="addMission()">추가하기</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <button class="btn-sm ${parentMissionFilter === 'all' ? 'btn-primary' : 'btn-ghost'}" onclick="parentMissionFilter='all';render()">전체</button>
+          <button class="btn-sm ${parentMissionFilter === 'morning' ? 'btn-primary' : 'btn-ghost'}" onclick="parentMissionFilter='morning';render()">아침</button>
+          <button class="btn-sm ${parentMissionFilter === 'daily' ? 'btn-primary' : 'btn-ghost'}" onclick="parentMissionFilter='daily';render()">일일</button>
+          <button class="btn-sm ${parentMissionFilter === 'weekly' ? 'btn-primary' : 'btn-ghost'}" onclick="parentMissionFilter='weekly';render()">주간</button>
+        </div>
+
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn-accent btn-sm" onclick="resetMissions('today')">오늘(아침/일일) 초기화</button>
+          <button class="btn-purple btn-sm" onclick="resetMissions('weekly')">주간 미션 초기화</button>
+        </div>
+
+        ${filtered.map(m => {
+          if (editingMissionId === m.id) {
+            return `
+              <div class="manage-item">
+                <div class="row" style="margin-bottom:6px">
+                  <select id="em-cat-${m.id}" style="max-width:105px">
+                    <option value="morning" ${m.cat==='morning'?'selected':''}>아침</option>
+                    <option value="daily" ${m.cat==='daily'?'selected':''}>일일</option>
+                    <option value="weekly" ${m.cat==='weekly'?'selected':''}>주간</option>
+                  </select>
+                  <input type="text" id="em-emoji-${m.id}" value="${esc(m.emoji)}" style="max-width:60px;text-align:center" />
+                  <input type="text" id="em-title-${m.id}" value="${esc(m.title)}" />
+                </div>
+                <div class="row">
+                  <input type="number" id="em-coins-${m.id}" value="${m.coins}" />
+                  <input type="number" id="em-exp-${m.id}" value="${m.exp}" />
+                  <button class="btn-mint btn-sm" onclick="saveMission('${m.id}')">저장</button>
+                  <button class="btn-ghost btn-sm" onclick="editingMissionId=null;render()">취소</button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="manage-item">
+              <div class="manage-top">
+                <div>
+                  <span class="muted">[${catLabel[m.cat] || m.cat}]</span>
+                  <strong>${esc(m.emoji)} ${esc(m.title)}</strong>
+                  <div class="muted">🍓 ${m.coins}코인 · ✨ ${m.exp}EXP</div>
+                </div>
+                <div class="manage-actions">
+                  <button class="btn-ghost btn-sm" onclick="moveMission('${m.id}', -1)">▲</button>
+                  <button class="btn-ghost btn-sm" onclick="moveMission('${m.id}', 1)">▼</button>
+                  <button class="btn-accent btn-sm" onclick="editingMissionId='${m.id}';render()">수정</button>
+                  <button class="btn-danger btn-sm" onclick="confirmDelete('mission','${m.id}','${esc(m.title)}')">삭제</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function addMission() {
+      const cat = document.getElementById('nm-cat').value;
+      const emoji = document.getElementById('nm-emoji').value.trim() || '⭐';
+      const title = document.getElementById('nm-title').value.trim();
+      const coins = Number(document.getElementById('nm-coins').value) || 0;
+      const exp = Number(document.getElementById('nm-exp').value) || 0;
+      if (!title) return showToast('미션 내용을 입력해 주세요.');
+      state.missions.push({ id: 'm_' + Date.now(), cat, emoji, title, coins, exp, done: false });
+      saveState();
+      showToast('새 미션이 추가되었어요!');
+      render();
+    }
+
+    function saveMission(id) {
+      const m = state.missions.find(x => x.id === id);
+      if (!m) return;
+      m.cat = document.getElementById('em-cat-' + id).value;
+      m.emoji = document.getElementById('em-emoji-' + id).value.trim() || '⭐';
+      m.title = document.getElementById('em-title-' + id).value.trim() || m.title;
+      m.coins = Number(document.getElementById('em-coins-' + id).value) || 0;
+      m.exp = Number(document.getElementById('em-exp-' + id).value) || 0;
+      editingMissionId = null;
+      saveState();
+      showToast('미션이 수정되었어요!');
+      render();
+    }
+
+    function moveMission(id, dir) {
+      const idx = state.missions.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const target = idx + dir;
+      if (target < 0 || target >= state.missions.length) return;
+      const tmp = state.missions[idx];
+      state.missions[idx] = state.missions[target];
+      state.missions[target] = tmp;
+      saveState();
+      render();
+    }
+
+    function resetMissions(type) {
+      state.missions.forEach(m => {
+        if (type === 'today' && (m.cat === 'morning' || m.cat === 'daily')) m.done = false;
+        if (type === 'weekly' && m.cat === 'weekly') m.done = false;
+      });
+      saveState();
+      showToast('미션 체크를 초기화했어요!');
+      render();
+    }
+
+    function renderParentShop() {
+      return `
+        <div class="settings-card" style="margin-bottom:12px">
+          <h4>➕ 새 보상 추가</h4>
+          <div class="row">
+            <input type="text" id="ns-emoji" value="🎁" style="max-width:65px;text-align:center" />
+            <input type="text" id="ns-name" placeholder="보상 이름" />
+            <input type="number" id="ns-price" value="20" placeholder="가격" style="max-width:95px" />
+            <button class="btn-primary" onclick="addShopItem()">추가</button>
+          </div>
+        </div>
+        ${state.shop.map(s => {
+          if (editingShopId === s.id) {
+            return `
+              <div class="manage-item">
+                <div class="row">
+                  <input type="text" id="es-emoji-${s.id}" value="${esc(s.emoji)}" style="max-width:60px;text-align:center" />
+                  <input type="text" id="es-name-${s.id}" value="${esc(s.name)}" />
+                  <input type="number" id="es-price-${s.id}" value="${s.price}" style="max-width:90px" />
+                  <button class="btn-mint btn-sm" onclick="saveShopItem('${s.id}')">저장</button>
+                  <button class="btn-ghost btn-sm" onclick="editingShopId=null;render()">취소</button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="manage-item">
+              <div class="manage-top">
+                <div><strong>${esc(s.emoji)} ${esc(s.name)}</strong> <span class="muted">· 🍓 ${s.price}코인</span></div>
+                <div class="manage-actions">
+                  <button class="btn-accent btn-sm" onclick="editingShopId='${s.id}';render()">수정</button>
+                  <button class="btn-danger btn-sm" onclick="confirmDelete('shop','${s.id}','${esc(s.name)}')">삭제</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function addShopItem() {
+      const emoji = document.getElementById('ns-emoji').value.trim() || '🎁';
+      const name = document.getElementById('ns-name').value.trim();
+      const price = Number(document.getElementById('ns-price').value) || 0;
+      if (!name) return showToast('보상 이름을 입력해 주세요.');
+      state.shop.push({ id: 's_' + Date.now(), emoji, name, price });
+      saveState();
+      showToast('새 보상이 추가되었어요!');
+      render();
+    }
+
+    function saveShopItem(id) {
+      const s = state.shop.find(x => x.id === id);
+      if (!s) return;
+      s.emoji = document.getElementById('es-emoji-' + id).value.trim() || '🎁';
+      s.name = document.getElementById('es-name-' + id).value.trim() || s.name;
+      s.price = Number(document.getElementById('es-price-' + id).value) || 0;
+      editingShopId = null;
+      saveState();
+      showToast('보상이 수정되었어요!');
+      render();
+    }
+
+    function confirmDelete(type, id, name) {
+      showModal(
+        `<h3 style="margin:0 0 8px">정말 삭제할까요?</h3>` +
+        `<p class="muted">"${name}" 항목을 삭제합니다.</p>` +
+        `<div class="row" style="margin-top:14px">` +
+        `<button class="btn-ghost" onclick="closeModal()">취소</button>` +
+        `<button class="btn-danger" onclick="doDelete('${type}','${id}')">삭제</button>` +
+        `</div>`
+      );
+    }
+
+    function doDelete(type, id) {
+      if (type === 'mission') state.missions = state.missions.filter(m => m.id !== id);
+      if (type === 'shop') state.shop = state.shop.filter(s => s.id !== id);
+      saveState();
+      closeModal();
+      showToast('삭제되었어요.');
+      render();
+    }
+
+    function renderBonusEditor(key, title, cfg) {
+      const cnt = getBonusCount(key, activeDateStr);
+      return `
+        <div class="settings-card" style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+            <h4 style="margin:0">${title}</h4>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="pill" style="padding:2px 10px;font-size:0.85rem">${activeDateStr === todayStr() ? '오늘' : activeDateStr} ${cnt}회</span>
+              <button class="btn-danger btn-sm" ${cnt <= 0 ? 'disabled style="opacity:0.45"' : ''} onclick="cancelQuickBonus('${key}')">↩️ 1회 취소 (-1)</button>
+            </div>
+          </div>
+          <div class="row">
+            <input type="text" id="bc-emoji-${key}" value="${esc(cfg.emoji)}" style="max-width:65px;text-align:center" />
+            <input type="text" id="bc-name-${key}" value="${esc(cfg.name)}" placeholder="버튼 명칭" />
+          </div>
+          <div class="row">
+            <input type="number" id="bc-coins-${key}" value="${cfg.coins}" placeholder="코인" />
+            <input type="number" id="bc-exp-${key}" value="${cfg.exp}" placeholder="EXP" />
+            <button class="btn-primary btn-sm" onclick="saveBonusConfig('${key}')">저장</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function cancelQuickBonus(key) {
+      const map = {
+        praise: state.praiseConfig,
+        math: state.mathConfig,
+        korean: state.koreanBookConfig,
+        english: state.englishBookConfig,
+        extra: state.extraConfig
+      };
+      const cfg = map[key];
+      if (!cfg) return;
+      const cnt = getBonusCount(key, activeDateStr);
+      if (cnt <= 0) return showToast('취소할 기록이 없어요.');
+      state.bonusCounts[activeDateStr][key] = Math.max(0, cnt - 1);
+      state.coins = Math.max(0, state.coins - Number(cfg.coins));
+      const label = cfg.emoji + ' ' + cfg.name;
+      removeMissionFromHistory(null, label, Number(cfg.coins), activeDateStr);
+      saveState();
+      showToast(`${cfg.emoji} ${cfg.name} 1회를 취소했어요.`);
+      render();
+    }
+
+    function renderParentCoins() {
+      return `
+        <div class="settings-card" style="margin-bottom:12px">
+          <h4>💰 코인 직접 지급 / 차감</h4>
+          <div class="row">
+            <input type="number" id="adj-coins" value="10" />
+            <button class="btn-mint" onclick="adjustCoins(1)">+ 지급</button>
+            <button class="btn-danger" onclick="adjustCoins(-1)">- 차감</button>
+          </div>
+        </div>
+
+        <div class="settings-card" style="margin-bottom:12px">
+          <h4>✨ 경험치(EXP) / 레벨 직접 조정</h4>
+          <div class="row">
+            <input type="number" id="adj-exp" value="10" placeholder="EXP" />
+            <button class="btn-mint" onclick="adjustExp(1)">+ 지급</button>
+            <button class="btn-danger" onclick="adjustExp(-1)">- 차감</button>
+          </div>
+          <div class="row" style="margin-top:4px">
+            <label class="muted" style="max-width:65px">현재 Lv.</label>
+            <input type="number" id="cur-lv-input" value="${state.level}" min="1" style="max-width:85px" />
+            <label class="muted" style="max-width:75px">현재 EXP</label>
+            <input type="number" id="cur-exp-input" value="${state.exp}" min="0" style="max-width:95px" />
+            <button class="btn-primary btn-sm" onclick="saveCurrentLevelExp()">직접 저장</button>
+          </div>
+        </div>
+
+        ${renderBonusEditor('praise', '🌟 칭찬 보너스 버튼 설정', state.praiseConfig)}
+        ${renderBonusEditor('math', '🔢 수학 퀴즈 버튼 설정 (매일 횟수 표시)', state.mathConfig)}
+        ${renderBonusEditor('korean', '📖 한글책 읽기 버튼 설정', state.koreanBookConfig)}
+        ${renderBonusEditor('english', '🔤 영어책 읽기 버튼 설정', state.englishBookConfig)}
+        ${renderBonusEditor('extra', '🏆 책 완독 / 시험 우수 보너스 설정', state.extraConfig)}
+
+        <div class="settings-card">
+          <h4>👑 레벨별 필요 EXP / 칭호 설정</h4>
+          ${state.levelConfigs.map((c, idx) => `
+            <div class="row" style="margin-bottom:6px">
+              <strong style="max-width:52px">Lv.${c.level}</strong>
+              <input type="number" id="lc-exp-${idx}" value="${c.reqExp}" style="max-width:95px" />
+              <input type="text" id="lc-title-${idx}" value="${esc(c.title)}" />
+              <button class="btn-mint btn-sm" style="max-width:66px" onclick="saveLevelConfig(${idx})">저장</button>
+            </div>
+          `).join('')}
+          <button class="btn-ghost btn-sm" onclick="addLevelConfig()">+ 레벨 단계 추가</button>
+        </div>
+      `;
+    }
+
+    function saveBonusConfig(key) {
+      const map = {
+        praise: 'praiseConfig',
+        math: 'mathConfig',
+        korean: 'koreanBookConfig',
+        english: 'englishBookConfig',
+        extra: 'extraConfig'
+      };
+      const field = map[key];
+      if (!field) return;
+      state[field] = {
+        emoji: document.getElementById('bc-emoji-' + key).value.trim() || '⭐',
+        name: document.getElementById('bc-name-' + key).value.trim() || state[field].name,
+        coins: Number(document.getElementById('bc-coins-' + key).value) || 0,
+        exp: Number(document.getElementById('bc-exp-' + key).value) || 0
+      };
+      saveState();
+      showToast('버튼 설정을 저장했어요!');
+      render();
+    }
+
+    function adjustCoins(sign) {
+      const amt = Math.abs(Number(document.getElementById('adj-coins').value) || 0);
+      state.coins = Math.max(0, state.coins + sign * amt);
+      saveState();
+      showToast(sign > 0 ? `+${amt} 코인 지급!` : `-${amt} 코인 차감!`);
+      render();
+    }
+
+    function adjustExp(sign) {
+      const amt = Math.abs(Number(document.getElementById('adj-exp').value) || 0);
+      if (amt <= 0) return showToast('경험치 숫자를 입력해 주세요.');
+      if (sign > 0) {
+        addExp(amt);
+        showToast(`+${amt} EXP 지급!`);
+      } else {
+        state.exp = Math.max(0, state.exp - amt);
+        showToast(`-${amt} EXP 차감!`);
+      }
+      saveState();
+      render();
+    }
+
+    function saveCurrentLevelExp() {
+      const lv = Math.max(1, Number(document.getElementById('cur-lv-input').value) || 1);
+      const ex = Math.max(0, Number(document.getElementById('cur-exp-input').value) || 0);
+      state.level = lv;
+      state.exp = ex;
+      saveState();
+      showToast(`Lv.${lv} / ${ex} EXP로 저장했어요!`);
+      render();
+    }
+
+    function saveLevelConfig(idx) {
+      state.levelConfigs[idx].reqExp = Math.max(10, Number(document.getElementById('lc-exp-' + idx).value) || 50);
+      state.levelConfigs[idx].title = document.getElementById('lc-title-' + idx).value.trim() || '탐험가';
+      saveState();
+      showToast('레벨 설정을 저장했어요!');
+      render();
+    }
+
+    function addLevelConfig() {
+      const nextLv = state.levelConfigs.length + 1;
+      state.levelConfigs.push({ level: nextLv, reqExp: 100 + nextLv * 30, title: 'Lv.' + nextLv + ' 탐험가' });
+      saveState();
+      render();
+    }
+
+    function renderParentSettings() {
+      return `
+        <div class="settings-grid">
+          <div class="settings-card full">
+            <h4>📅 날짜 바꾸기 (이전 날짜 미션 체크용)</h4>
+            <p class="muted" style="margin:0">전날 미션을 못 눌렀을 때 날짜를 돌려 체크한 뒤, 다시 '오늘 날짜로' 돌아올 수 있어요.</p>
+            <div class="row">
+              <input type="date" id="set-active-date" value="${activeDateStr}" />
+              <button class="btn-primary btn-sm" onclick="setActiveDate(document.getElementById('set-active-date').value)">날짜 적용</button>
+              <button class="btn-mint btn-sm" onclick="setActiveDate(todayStr())">오늘 날짜로</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h4>🏷️ 앱 제목 바꾸기</h4>
+            <input type="text" id="set-title" value="${esc(state.appTitle)}" placeholder="예: 지우의 반짝반짝 미션 숲" />
+            <div class="row">
+              <button class="btn-primary btn-sm" onclick="saveAppTitle()">제목 저장</button>
+              <button class="btn-ghost btn-sm" onclick="resetAppTitle()">기본 제목</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h4>🔑 부모님 비밀번호 변경</h4>
+            <input type="password" id="set-pw" placeholder="새 비밀번호 입력" />
+            <button class="btn-accent btn-sm" onclick="savePassword()">비밀번호 저장</button>
+          </div>
+
+          <div class="settings-card full">
+            <h4>🖼️ 배경 이미지 바꾸기</h4>
+            <div class="row">
+              <input type="file" accept="image/*" onchange="uploadBgImage(event)" />
+              <button class="btn-ghost btn-sm" style="max-width:140px" onclick="resetBgImage()">기본 배경 복원</button>
+            </div>
+          </div>
+
+          <div class="settings-card full">
+            <h4>🔤 글씨체 바꾸기 (${FONTS.length}종)</h4>
+            <div class="font-grid">
+              ${FONTS.map(f => `
+                <button class="font-btn ${state.fontFamily === f.value ? 'active' : ''}"
+                        style="font-family:${f.value}"
+                        onclick="setFontByIndex(${FONTS.indexOf(f)})">
+                  ${esc(f.name)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="settings-card full">
+            <h4>💾 데이터 백업 및 복원 (미션·기록 지키기)</h4>
+            <p class="muted" style="margin:0">수정한 미션, 상점, 코인, 레벨, 동물 도감, 통계, 글씨체, 제목을 안전하게 저장하거나 다른 기기로 옮길 수 있어요.</p>
+            <div class="row">
+              <button class="btn-primary btn-sm" onclick="exportBackupFile()">📤 백업 파일 저장 (JSON)</button>
+              <label class="btn btn-mint btn-sm" style="text-align:center;cursor:pointer">
+                📥 백업 파일 불러오기
+                <input type="file" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)" />
+              </label>
+            </div>
+            <div class="row">
+              <button class="btn-accent btn-sm" onclick="copyBackupCode()">📋 백업 코드 복사</button>
+              <button class="btn-purple btn-sm" onclick="openRestoreCodeModal()">🔄 코드로 복원하기</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAppTitle() {
+      const val = document.getElementById('set-title').value.trim();
+      if (!val) return showToast('제목을 입력해 주세요.');
+      state.appTitle = val;
+      saveState();
+      applyTheme();
+      showToast('앱 제목을 변경했어요!');
+    }
+
+    function resetAppTitle() {
+      state.appTitle = '🍓 딸기 미션 탐험대';
+      saveState();
+      render();
+      showToast('기본 제목으로 되돌렸어요.');
+    }
+
+    function savePassword() {
+      const val = document.getElementById('set-pw').value.trim();
+      if (!val) return showToast('새 비밀번호를 입력해 주세요.');
+      state.password = val;
+      saveState();
+      document.getElementById('set-pw').value = '';
+      showToast('비밀번호가 변경되었어요!');
+    }
+
+    function setFont(val) {
+      state.fontFamily = val;
+      saveState();
+      render();
+      showToast('글씨체가 변경되었어요!');
+    }
+
+    function setFontByIndex(idx) {
+      if (FONTS[idx]) setFont(FONTS[idx].value);
+    }
+
+    function uploadBgImage(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          try {
+            const canvas = document.createElement('canvas');
+            const maxW = 1000;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            state.bgImage = canvas.toDataURL('image/jpeg', 0.72);
+            saveState();
+            applyTheme();
+            showToast('배경 이미지가 적용되었어요!');
+          } catch (err) {
+            showToast('이미지 처리 중 오류가 났어요.');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetBgImage() {
+      state.bgImage = '';
+      saveState();
+      applyTheme();
+      showToast('기본 배경으로 돌아왔어요.');
+    }
+
+    function exportBackupFile() {
+      try {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '딸기미션_백업_' + todayStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('백업 파일을 저장했어요!');
+      } catch (e) {
+        showToast('파일 저장이 제한된 환경이에요. 코드 복사를 이용해 주세요.');
+      }
+    }
+
+    function importBackupFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+          state = Object.assign(getDefaultState(), parsed);
+          saveState();
+          render();
+          showToast('백업 데이터를 성공적으로 복원했어요!');
+        } catch (err) {
+          showToast('올바른 백업 파일이 아니에요.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyBackupCode() {
+      const text = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('백업 코드를 복사했어요!')).catch(() => showBackupCodeModal(text));
+      } else {
+        showBackupCodeModal(text);
+      }
+    }
+
+    function showBackupCodeModal(text) {
+      showModal(
+        `<h3 style="margin:0 0 8px">📋 백업 코드</h3>` +
+        `<textarea rows="5" readonly onclick="this.select()">${esc(text)}</textarea>` +
+        `<button class="btn-primary" style="margin-top:10px" onclick="closeModal()">닫기</button>`
+      );
+    }
+
+    function openRestoreCodeModal() {
+      showModal(
+        `<h3 style="margin:0 0 8px">🔄 코드로 복원하기</h3>` +
+        `<textarea id="restore-code-ta" rows="5" placeholder="복사해 둔 백업 코드를 붙여넣으세요"></textarea>` +
+        `<div class="row" style="margin-top:10px">` +
+        `<button class="btn-ghost" onclick="closeModal()">취소</button>` +
+        `<button class="btn-primary" onclick="doRestoreCode()">복원하기</button>` +
+        `</div>`
+      );
+    }
+
+    function doRestoreCode() {
+      try {
+        const raw = document.getElementById('restore-code-ta').value.trim();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+        state = Object.assign(getDefaultState(), parsed);
+        saveState();
+        closeModal();
+        render();
+        showToast('백업 코드를 성공적으로 복원했어요!');
+      } catch (e) {
+        showToast('코드가 올바르지 않아요.');
+      }
+    }
+
+    // Init
+    render();
+  </script>
+</body>
+</html>
